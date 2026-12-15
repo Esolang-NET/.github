@@ -14,16 +14,36 @@ Shared contracts and I/O adapters used across all Esolang‑NET language impleme
 Repository: https://github.com/Esolang-NET/Abstractions
 
 ### 🧩 Piet — *Esolang.Piet*
-A fully‑featured .NET implementation of the Piet (and Piet++) esolang, including a high‑performance parser, processor, Native AOT CLI (`dotnet-piet`), and Roslyn Source Generator.  
+A fully‑featured .NET implementation of the Piet (and Piet++) esolang, including a high‑performance parser, processor, Native AOT CLI (`dotnet-piet`), MCP server (`dotnet-piet-mcp`), and Roslyn Source Generator.  
 Repository: https://github.com/Esolang-NET/Piet
 
 ### 🧱 Funge‑98 — *Esolang.Funge*
-A modular and extensible .NET implementation of the Funge‑98 family, including a parser, processor, Native AOT CLI (`dotnet-funge`), Roslyn Source Generator, and modular fingerprint packages (`Esolang.Funge.Fingerprints.*` / `Esolang.Funge.Fingerprints`).  
+A modular and extensible .NET implementation of the Funge‑98 family, including a parser, processor, Native AOT CLI (`dotnet-funge`), MCP server (`dotnet-funge-mcp`), Roslyn Source Generator, and modular fingerprint packages (`Esolang.Funge.Fingerprints.*` / `Esolang.Funge.Fingerprints`).  
 Repository: https://github.com/Esolang-NET/Funge
 
 ### ➕➖ Brainfuck — *Esolang.Brainfuck*
-A mature and optimized .NET implementation of Brainfuck, featuring an event‑based processor, Native AOT CLI (`dotnet-brainfuck`), and Roslyn Source Generator.  
+A mature and optimized .NET implementation of Brainfuck, featuring an event‑based processor, Native AOT CLI (`dotnet-brainfuck`), MCP server (`dotnet-brainfuck-mcp`), and Roslyn Source Generator.  
 Repository: https://github.com/Esolang-NET/Brainfuck
+
+---
+
+## MCP Servers
+
+Each language also ships an [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server as a separate Native AOT dotnet tool, so AI coding agents can execute esolang programs and verify the results themselves. Each server exposes a single run tool over stdio, with server‑enforced limits on source size, input, output, and execution time.
+
+| Language | NuGet package | Tool | MCP Registry |
+|---|---|---|---|
+| Brainfuck | [`dotnet-brainfuck-mcp`](https://www.nuget.org/packages/dotnet-brainfuck-mcp) | `brainfuck_run` | `io.github.Esolang-NET/brainfuck-mcp` |
+| Piet / Piet++ | [`dotnet-piet-mcp`](https://www.nuget.org/packages/dotnet-piet-mcp) | `piet_run` | `io.github.Esolang-NET/piet-mcp` |
+| Funge‑98 | [`dotnet-funge-mcp`](https://www.nuget.org/packages/dotnet-funge-mcp) | `funge_run` | `io.github.Esolang-NET/funge-mcp` |
+
+All three are listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) and can be launched without installation via `dnx`:
+
+```bash
+dnx dotnet-brainfuck-mcp --yes
+```
+
+An introduction article (in Japanese) is available on Qiita: https://qiita.com/juner/items/2c99c7579a344cfeef8a
 
 ---
 
@@ -36,9 +56,9 @@ In addition, [Funge](https://github.com/Esolang-NET/Funge) defines `Esolang.Fung
 flowchart TB
     Abs["Esolang-NET/Abstractions\n(Esolang.Processor.Abstractions,\nEsolang.Generator.Abstractions,\nEsolang.Interpreter.Abstractions,\nEsolang.Processor.Extensions.IO)"]
 
-    BF["Esolang-NET/Brainfuck\nParser / Processor / Generator / dotnet-brainfuck"]
-    Piet["Esolang-NET/Piet\nParser / Processor / Generator / dotnet-piet"]
-    Funge["Esolang-NET/Funge\nParser / Processor / Generator / dotnet-funge"]
+    BF["Esolang-NET/Brainfuck\nParser / Processor / Generator / dotnet-brainfuck / dotnet-brainfuck-mcp"]
+    Piet["Esolang-NET/Piet\nParser / Processor / Generator / dotnet-piet / dotnet-piet-mcp"]
+    Funge["Esolang-NET/Funge\nParser / Processor / Generator / dotnet-funge / dotnet-funge-mcp"]
     FungeAbs["Esolang.Funge.Abstractions\n(Funge-98 Fingerprint Plugin API)"]
     FP["Esolang.Funge.Fingerprints.*\n(36+ Fingerprints & Meta-package)"]
 
