@@ -29,13 +29,13 @@ Repository: https://github.com/Esolang-NET/Brainfuck
 
 ## MCP Servers
 
-Each language also ships an [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server as a separate Native AOT dotnet tool, so AI coding agents can execute esolang programs and verify the results themselves. Each server exposes a single run tool over stdio, with server‑enforced limits on source size, input, output, and execution time.
+Each language also ships an [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server as a separate Native AOT dotnet tool, so AI coding agents can execute esolang programs and verify the results themselves. Each server exposes run and step‑debugging tools over stdio (Piet also provides image/text conversion), with server‑enforced limits on source size, input, output, steps, and execution time. Execution can be paused and resumed across calls with a stateless `stateToken`, which is also interchangeable with the corresponding CLI.
 
-| Language | NuGet package | Tool | MCP Registry |
+| Language | NuGet package | Tools | MCP Registry |
 |---|---|---|---|
-| Brainfuck | [`dotnet-brainfuck-mcp`](https://www.nuget.org/packages/dotnet-brainfuck-mcp) | `brainfuck_run` | `io.github.Esolang-NET/brainfuck-mcp` |
-| Piet / Piet++ | [`dotnet-piet-mcp`](https://www.nuget.org/packages/dotnet-piet-mcp) | `piet_run` | `io.github.Esolang-NET/piet-mcp` |
-| Funge‑98 | [`dotnet-funge-mcp`](https://www.nuget.org/packages/dotnet-funge-mcp) | `funge_run` | `io.github.Esolang-NET/funge-mcp` |
+| Brainfuck | [`dotnet-brainfuck-mcp`](https://www.nuget.org/packages/dotnet-brainfuck-mcp) | `brainfuck_run`, `brainfuck_step` | `io.github.Esolang-NET/brainfuck-mcp` |
+| Piet / Piet++ | [`dotnet-piet-mcp`](https://www.nuget.org/packages/dotnet-piet-mcp) | `piet_run`, `piet_step`, `piet_parse` | `io.github.Esolang-NET/piet-mcp` |
+| Funge‑98 | [`dotnet-funge-mcp`](https://www.nuget.org/packages/dotnet-funge-mcp) | `funge_run`, `funge_step` | `io.github.Esolang-NET/funge-mcp` |
 
 All three are listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) and can be launched without installation via `dnx`:
 
@@ -44,6 +44,20 @@ dnx dotnet-brainfuck-mcp --yes
 ```
 
 An introduction article (in Japanese) is available on Qiita: https://qiita.com/juner/items/2c99c7579a344cfeef8a
+
+---
+
+## Standalone Executables (No .NET Required)
+
+`dnx` and `dotnet tool install` require the .NET SDK. If you don't have .NET installed, each language's GitHub Release also provides standalone Native AOT executables for both the CLI interpreter and the MCP server — just download and run, no .NET runtime needed:
+
+| Language | CLI | MCP server | Latest release |
+|---|---|---|---|
+| Brainfuck | `dotnet-brainfuck` | `dotnet-brainfuck-mcp` | [Brainfuck releases](https://github.com/Esolang-NET/Brainfuck/releases/latest) |
+| Piet / Piet++ | `dotnet-piet` | `dotnet-piet-mcp` | [Piet releases](https://github.com/Esolang-NET/Piet/releases/latest) |
+| Funge‑98 | `dotnet-funge` | `dotnet-funge-mcp` | [Funge releases](https://github.com/Esolang-NET/Funge/releases/latest) |
+
+Executables are available for `win-x64`, `linux-x64`, `osx-x64`, and `osx-arm64` (for example, `dotnet-brainfuck-mcp-v4.0.0-linux-x64`). Piet downloads are `.zip` archives bundling the executable with its `libSkiaSharp` native library — extract them and keep both files in the same folder. On Linux, the Funge executables require glibc 2.43 or later; Brainfuck and Piet require at most glibc 2.34.
 
 ---
 
@@ -73,7 +87,8 @@ flowchart TB
 
 | Release Line | `Abstractions` | `Brainfuck` / `Piet` / `Funge` | Supported .NET TFMs |
 |---|---|---|---|
-| **v3.x** *(current)* | `3.x` | `3.x` | `net10.0`, `net11.0` (+ `netstandard2.0`/`netstandard2.1` on core libraries; CLI tools target `net11.0`) |
+| **v4.x** *(current)* | `4.x` | `4.x` | `net10.0`, `net11.0` (+ `netstandard2.0`/`netstandard2.1` on core libraries; CLI tools target `net11.0`) |
+| **v3.x** *(previous)* | `3.x` | `3.x` | `net10.0`, `net11.0` (+ `netstandard2.0`/`netstandard2.1` on core libraries; CLI tools target `net11.0`) |
 | **v2.x** *(legacy)* | `2.x` | `2.x` | `net8.0`, `net9.0`, `net10.0` (+ `netstandard2.0`/`netstandard2.1` on core libraries) |
 
 ---
