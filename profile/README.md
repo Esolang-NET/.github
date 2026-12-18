@@ -57,7 +57,7 @@ An introduction article (in Japanese) is available on Qiita: https://qiita.com/j
 | Piet / Piet++ | `dotnet-piet` | `dotnet-piet-mcp` | [Piet releases](https://github.com/Esolang-NET/Piet/releases/latest) |
 | Funge‑98 | `dotnet-funge` | `dotnet-funge-mcp` | [Funge releases](https://github.com/Esolang-NET/Funge/releases/latest) |
 
-Executables are available for `win-x64`, `linux-x64`, `osx-x64`, and `osx-arm64` (for example, `dotnet-brainfuck-mcp-v4.0.0-linux-x64`). Piet downloads are `.zip` archives bundling the executable with its `libSkiaSharp` native library — extract them and keep both files in the same folder. On Linux, the Funge executables require glibc 2.43 or later; Brainfuck and Piet require at most glibc 2.34.
+Executables are available for `win-x64`, `linux-x64`, `osx-x64`, and `osx-arm64` (for example, `dotnet-brainfuck-mcp-v4.0.0-linux-x64`). Piet downloads are `.zip` archives bundling the executable with its `libSkiaSharp` native library — extract them and keep both files in the same folder. On Linux, the executables require at most glibc 2.34 (Funge v4.0.0 required glibc 2.43; this was lowered in v4.0.1).
 
 ---
 
