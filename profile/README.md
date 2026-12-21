@@ -18,26 +18,31 @@ A fully‑featured .NET implementation of the Piet (and Piet++) esolang, includi
 Repository: https://github.com/Esolang-NET/Piet
 
 ### 🧱 Funge‑98 — *Esolang.Funge*
-A modular and extensible .NET implementation of the Funge‑98 family, including a parser, processor, Native AOT CLI (`dotnet-funge`), MCP server (`dotnet-funge-mcp`), Roslyn Source Generator, and modular fingerprint packages (`Esolang.Funge.Fingerprints.*` / `Esolang.Funge.Fingerprints`).  
+A modular and extensible .NET implementation of the Funge‑98 family, including a parser, processor, Native AOT CLI (`dotnet-funge`), MCP server (`dotnet-funge-mcp`), Roslyn Source Generator, and modular fingerprint packages (`Esolang.Funge.Fingerprints.*` / `Esolang.Funge.Fingerprints`). Since v4.1.0, every fingerprint instruction carries a description, browsable via the CLI `fingerprints` command and the MCP `funge_fingerprints` tool.  
 Repository: https://github.com/Esolang-NET/Funge
 
 ### ➕➖ Brainfuck — *Esolang.Brainfuck*
-A mature and optimized .NET implementation of Brainfuck, featuring an event‑based processor, Native AOT CLI (`dotnet-brainfuck`), MCP server (`dotnet-brainfuck-mcp`), and Roslyn Source Generator.  
+A mature and optimized .NET implementation of Brainfuck, featuring an event‑based processor, Native AOT CLI (`dotnet-brainfuck`), MCP server (`dotnet-brainfuck-mcp`), and Roslyn Source Generator. Since v4.1.0 it also supports custom alphabets (presets such as Ook!, or any eight tokens) with shared defaults attributes.  
 Repository: https://github.com/Esolang-NET/Brainfuck
+
+### ␣ Whitespace — *Esolang.Whitespace*
+A .NET implementation of the Whitespace esolang — programs made only of space, tab, and linefeed — including a parser, processor, Native AOT CLI (`dotnet-whitespace`), MCP server (`dotnet-whitespace-mcp`), and Roslyn Source Generator (goto‑flat generated methods). Source can be written in visible‑notation alphabets (Raw / Stl / Symbols, or any three custom tokens) and is normalized at the parse boundary. Joined the family in v4.1.0.  
+Repository: https://github.com/Esolang-NET/Whitespace
 
 ---
 
 ## MCP Servers
 
-Each language also ships an [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server as a separate Native AOT dotnet tool, so AI coding agents can execute esolang programs and verify the results themselves. Each server exposes run and step‑debugging tools over stdio (Piet also provides image/text conversion), with server‑enforced limits on source size, input, output, steps, and execution time. Execution can be paused and resumed across calls with a stateless `stateToken`, which is also interchangeable with the corresponding CLI.
+Each language also ships an [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server as a separate Native AOT dotnet tool, so AI coding agents can execute esolang programs and verify the results themselves. Each server exposes run and step‑debugging tools over stdio (Piet also provides image/text conversion; Funge also provides a fingerprint catalog), with server‑enforced limits on source size, input, output, steps, and execution time. Execution can be paused and resumed across calls with a stateless `stateToken`, which is also interchangeable with the corresponding CLI.
 
 | Language | NuGet package | Tools | MCP Registry |
 |---|---|---|---|
 | Brainfuck | [`dotnet-brainfuck-mcp`](https://www.nuget.org/packages/dotnet-brainfuck-mcp) | `brainfuck_run`, `brainfuck_step` | `io.github.Esolang-NET/brainfuck-mcp` |
 | Piet / Piet++ | [`dotnet-piet-mcp`](https://www.nuget.org/packages/dotnet-piet-mcp) | `piet_run`, `piet_step`, `piet_parse` | `io.github.Esolang-NET/piet-mcp` |
-| Funge‑98 | [`dotnet-funge-mcp`](https://www.nuget.org/packages/dotnet-funge-mcp) | `funge_run`, `funge_step` | `io.github.Esolang-NET/funge-mcp` |
+| Funge‑98 | [`dotnet-funge-mcp`](https://www.nuget.org/packages/dotnet-funge-mcp) | `funge_run`, `funge_step`, `funge_fingerprints` | `io.github.Esolang-NET/funge-mcp` |
+| Whitespace | [`dotnet-whitespace-mcp`](https://www.nuget.org/packages/dotnet-whitespace-mcp) | `whitespace_run`, `whitespace_step` | `io.github.Esolang-NET/whitespace-mcp` |
 
-All three are listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) and can be launched without installation via `dnx`:
+All four are listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) and can be launched without installation via `dnx`:
 
 ```bash
 dnx dotnet-brainfuck-mcp --yes
@@ -56,14 +61,15 @@ An introduction article (in Japanese) is available on Qiita: https://qiita.com/j
 | Brainfuck | `dotnet-brainfuck` | `dotnet-brainfuck-mcp` | [Brainfuck releases](https://github.com/Esolang-NET/Brainfuck/releases/latest) |
 | Piet / Piet++ | `dotnet-piet` | `dotnet-piet-mcp` | [Piet releases](https://github.com/Esolang-NET/Piet/releases/latest) |
 | Funge‑98 | `dotnet-funge` | `dotnet-funge-mcp` | [Funge releases](https://github.com/Esolang-NET/Funge/releases/latest) |
+| Whitespace | `dotnet-whitespace` | `dotnet-whitespace-mcp` | [Whitespace releases](https://github.com/Esolang-NET/Whitespace/releases/latest) |
 
-Executables are available for `win-x64`, `linux-x64`, `osx-x64`, and `osx-arm64` (for example, `dotnet-brainfuck-mcp-v4.0.0-linux-x64`). Piet downloads are `.zip` archives bundling the executable with its `libSkiaSharp` native library — extract them and keep both files in the same folder. On Linux, the executables require at most glibc 2.34 (Funge v4.0.0 required glibc 2.43; this was lowered in v4.0.1).
+Executables are available for `win-x64`, `linux-x64`, `osx-x64`, and `osx-arm64` (for example, `dotnet-brainfuck-mcp-v4.1.0-linux-x64`). Piet downloads are `.zip` archives bundling the executable with its `libSkiaSharp` native library — extract them and keep both files in the same folder. On Linux, the v4.1.0 executables require at most glibc 2.38 (Funge v4.0.0 required glibc 2.43; this was lowered to 2.34 in v4.0.1, and the Linux builds moved to a newer runner in v4.1.0, raising the floor to 2.38).
 
 ---
 
 ## Architecture & Repository Dependencies
 
-All three language repositories depend on the shared `Esolang.*.Abstractions` NuGet packages from [Abstractions](https://github.com/Esolang-NET/Abstractions).  
+All four language repositories depend on the shared `Esolang.*.Abstractions` NuGet packages from [Abstractions](https://github.com/Esolang-NET/Abstractions).  
 In addition, [Funge](https://github.com/Esolang-NET/Funge) defines `Esolang.Funge.Abstractions` specifically for Funge‑98 fingerprint extension contracts (`IFingerprint`, `IFungeExecutionContext`, etc.) consumed by its fingerprint packages.
 
 ```mermaid
@@ -73,19 +79,21 @@ flowchart TB
     BF["Esolang-NET/Brainfuck\nParser / Processor / Generator / dotnet-brainfuck / dotnet-brainfuck-mcp"]
     Piet["Esolang-NET/Piet\nParser / Processor / Generator / dotnet-piet / dotnet-piet-mcp"]
     Funge["Esolang-NET/Funge\nParser / Processor / Generator / dotnet-funge / dotnet-funge-mcp"]
+    WS["Esolang-NET/Whitespace\nParser / Processor / Generator / dotnet-whitespace / dotnet-whitespace-mcp"]
     FungeAbs["Esolang.Funge.Abstractions\n(Funge-98 Fingerprint Plugin API)"]
     FP["Esolang.Funge.Fingerprints.*\n(36+ Fingerprints & Meta-package)"]
 
     BF --> Abs
     Piet --> Abs
     Funge --> Abs
+    WS --> Abs
     Funge --> FungeAbs
     FP --> FungeAbs
 ```
 
 ### Version Compatibility
 
-| Release Line | `Abstractions` | `Brainfuck` / `Piet` / `Funge` | Supported .NET TFMs |
+| Release Line | `Abstractions` | `Brainfuck` / `Piet` / `Funge` / `Whitespace` | Supported .NET TFMs |
 |---|---|---|---|
 | **v4.x** *(current)* | `4.x` | `4.x` | `net10.0`, `net11.0` (+ `netstandard2.0`/`netstandard2.1` on core libraries; CLI tools target `net11.0`) |
 | **v3.x** *(previous)* | `3.x` | `3.x` | `net10.0`, `net11.0` (+ `netstandard2.0`/`netstandard2.1` on core libraries; CLI tools target `net11.0`) |
