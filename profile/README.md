@@ -48,6 +48,8 @@ All four are listed in the [official MCP Registry](https://registry.modelcontext
 dnx dotnet-brainfuck-mcp --yes
 ```
 
+Since v4.1.2, each server is also distributed as per‑platform [MCP Bundles](https://github.com/modelcontextprotocol/mcpb) (`.mcpb`) attached to the language's GitHub Release — for example, `dotnet-brainfuck-mcp-v4.1.2-linux-x64.mcpb` — for one‑click installation in bundle‑capable MCP clients, with no .NET SDK required. Bundles are available for `win-x64`, `linux-x64`, `osx-x64`, and `osx-arm64`; pick the asset whose name ends with your platform's RID. The MCP Registry entries list both the NuGet package and the bundles. On platforms or architectures without a bundle, `dnx dotnet-<language>-mcp` runs the same server via NuGet instead. The bundles are unsigned; their integrity is covered by the SHA‑256 hashes registered in the MCP Registry and by GitHub build provenance attestations on the release assets.
+
 An introduction article (in Japanese) is available on Qiita: https://qiita.com/juner/items/2c99c7579a344cfeef8a
 
 ---
@@ -63,7 +65,7 @@ An introduction article (in Japanese) is available on Qiita: https://qiita.com/j
 | Funge‑98 | `dotnet-funge` | `dotnet-funge-mcp` | [Funge releases](https://github.com/Esolang-NET/Funge/releases/latest) |
 | Whitespace | `dotnet-whitespace` | `dotnet-whitespace-mcp` | [Whitespace releases](https://github.com/Esolang-NET/Whitespace/releases/latest) |
 
-Executables are available for `win-x64`, `linux-x64`, `osx-x64`, and `osx-arm64` (for example, `dotnet-brainfuck-mcp-v4.1.0-linux-x64`). Piet downloads are `.zip` archives bundling the executable with its `libSkiaSharp` native library — extract them and keep both files in the same folder. On Linux, the v4.1.0 executables require at most glibc 2.38 (Funge v4.0.0 required glibc 2.43; this was lowered to 2.34 in v4.0.1, and the Linux builds moved to a newer runner in v4.1.0, raising the floor to 2.38).
+Executables are available for `win-x64`, `linux-x64`, `osx-x64`, and `osx-arm64` (for example, `dotnet-brainfuck-mcp-v4.1.2-linux-x64`). Piet downloads are `.zip` archives bundling the executable with its `libSkiaSharp` native library — extract them and keep both files in the same folder. On Linux, the executables require at most glibc 2.38 since v4.1.0 (Funge v4.0.0 required glibc 2.43; this was lowered to 2.34 in v4.0.1, and the Linux builds moved to a newer runner in v4.1.0, raising the floor to 2.38).
 
 ---
 
