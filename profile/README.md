@@ -5,6 +5,8 @@ Each project provides a clean architecture, a unified execution model, and optio
 
 The goal of Esolang‑NET is to make esolangs *practical* to use in modern .NET applications—without sacrificing correctness, performance, or maintainability.
 
+The current release is **v4.2.0**, aligned across Abstractions and all four language repositories. Highlights include read-only state-token JSON inspection in every CLI and MCP server, custom Brainfuck alphabets in the MCP tools, opt-in Funge fingerprint autoload, and allocation reductions in the Piet and Funge runtimes.
+
 ---
 
 ## Projects
@@ -14,15 +16,15 @@ Shared contracts and I/O adapters used across all Esolang‑NET language impleme
 Repository: https://github.com/Esolang-NET/Abstractions
 
 ### 🧩 Piet — *Esolang.Piet*
-A fully‑featured .NET implementation of the Piet (and Piet++) esolang, including a high‑performance parser, processor, Native AOT CLI (`dotnet-piet`), MCP server (`dotnet-piet-mcp`), and Roslyn Source Generator.  
+A fully‑featured .NET implementation of the Piet (and Piet++) esolang, including a high‑performance parser, processor, Native AOT CLI (`dotnet-piet`), MCP server (`dotnet-piet-mcp`), and Roslyn Source Generator (generic methods supported since v4.2.0).  
 Repository: https://github.com/Esolang-NET/Piet
 
 ### 🧱 Funge‑98 — *Esolang.Funge*
-A modular and extensible .NET implementation of the Funge‑98 family, including a parser, processor, Native AOT CLI (`dotnet-funge`), MCP server (`dotnet-funge-mcp`), Roslyn Source Generator, and modular fingerprint packages (`Esolang.Funge.Fingerprints.*` / `Esolang.Funge.Fingerprints`). Since v4.1.0, every fingerprint instruction carries a description, browsable via the CLI `fingerprints` command and the MCP `funge_fingerprints` tool.  
+A modular and extensible .NET implementation of the Funge‑98 family, including a parser, processor, Native AOT CLI (`dotnet-funge`), MCP server (`dotnet-funge-mcp`), Roslyn Source Generator, and modular fingerprint packages (`Esolang.Funge.Fingerprints.*` / `Esolang.Funge.Fingerprints`). Since v4.1.0, every fingerprint instruction carries a description, browsable via the CLI `fingerprints` command and the MCP `funge_fingerprints` tool. Since v4.2.0, fingerprint assemblies declare themselves with `FingerprintExportAttribute`, and a consuming project can opt in with `<FungeAutoload>true</FungeAutoload>` to generate an `AutoLoadFingerprintCollection` (`CreateAll()` / `CreateSandboxSafe()`) instead of registering fingerprints by hand.  
 Repository: https://github.com/Esolang-NET/Funge
 
 ### ➕➖ Brainfuck — *Esolang.Brainfuck*
-A mature and optimized .NET implementation of Brainfuck, featuring an event‑based processor, Native AOT CLI (`dotnet-brainfuck`), MCP server (`dotnet-brainfuck-mcp`), and Roslyn Source Generator. Since v4.1.0 it also supports custom alphabets (presets such as Ook!, or any eight tokens) with shared defaults attributes.  
+A mature and optimized .NET implementation of Brainfuck, featuring an event‑based processor, Native AOT CLI (`dotnet-brainfuck`), MCP server (`dotnet-brainfuck-mcp`), and Roslyn Source Generator. Since v4.1.0 it also supports custom alphabets (presets such as Ook!, or any eight tokens) with shared defaults attributes. Since v4.2.0, custom alphabets are also accepted by the MCP tools (`syntax` / `alphabet` arguments) and selectable in the CLI with `--syntax-preset`, and the Source Generator can take its program from an external `.bf` file via `SourcePath`.  
 Repository: https://github.com/Esolang-NET/Brainfuck
 
 ### ␣ Whitespace — *Esolang.Whitespace*
@@ -33,14 +35,14 @@ Repository: https://github.com/Esolang-NET/Whitespace
 
 ## MCP Servers
 
-Each language also ships an [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server as a separate Native AOT dotnet tool, so AI coding agents can execute esolang programs and verify the results themselves. Each server exposes run and step‑debugging tools over stdio (Piet also provides image/text conversion; Funge also provides a fingerprint catalog), with server‑enforced limits on source size, input, output, steps, and execution time. Execution can be paused and resumed across calls with a stateless `stateToken`, which is also interchangeable with the corresponding CLI.
+Each language also ships an [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server as a separate Native AOT dotnet tool, so AI coding agents can execute esolang programs and verify the results themselves. Each server exposes run, step-debugging, and state-inspection tools over stdio (Piet also provides image/text conversion; Funge also provides a fingerprint catalog), with server‑enforced limits on source size, input, output, steps, and execution time. Execution can be paused and resumed across calls with a stateless `stateToken`, which is also interchangeable with the corresponding CLI. Since v4.2.0, a `stateToken` can also be inspected read-only as compact JSON — via each CLI's `state` subcommand and the MCP `<language>_state` tools — without executing anything; the JSON form is for inspection and audit only and cannot be turned back into a token.
 
 | Language | NuGet package | Tools | MCP Registry |
 |---|---|---|---|
-| Brainfuck | [`dotnet-brainfuck-mcp`](https://www.nuget.org/packages/dotnet-brainfuck-mcp) | `brainfuck_run`, `brainfuck_step` | `io.github.Esolang-NET/brainfuck-mcp` |
-| Piet / Piet++ | [`dotnet-piet-mcp`](https://www.nuget.org/packages/dotnet-piet-mcp) | `piet_run`, `piet_step`, `piet_parse` | `io.github.Esolang-NET/piet-mcp` |
-| Funge‑98 | [`dotnet-funge-mcp`](https://www.nuget.org/packages/dotnet-funge-mcp) | `funge_run`, `funge_step`, `funge_fingerprints` | `io.github.Esolang-NET/funge-mcp` |
-| Whitespace | [`dotnet-whitespace-mcp`](https://www.nuget.org/packages/dotnet-whitespace-mcp) | `whitespace_run`, `whitespace_step` | `io.github.Esolang-NET/whitespace-mcp` |
+| Brainfuck | [`dotnet-brainfuck-mcp`](https://www.nuget.org/packages/dotnet-brainfuck-mcp) | `brainfuck_run`, `brainfuck_step`, `brainfuck_state` | `io.github.Esolang-NET/brainfuck-mcp` |
+| Piet / Piet++ | [`dotnet-piet-mcp`](https://www.nuget.org/packages/dotnet-piet-mcp) | `piet_run`, `piet_step`, `piet_parse`, `piet_state` | `io.github.Esolang-NET/piet-mcp` |
+| Funge‑98 | [`dotnet-funge-mcp`](https://www.nuget.org/packages/dotnet-funge-mcp) | `funge_run`, `funge_step`, `funge_fingerprints`, `funge_state` | `io.github.Esolang-NET/funge-mcp` |
+| Whitespace | [`dotnet-whitespace-mcp`](https://www.nuget.org/packages/dotnet-whitespace-mcp) | `whitespace_run`, `whitespace_step`, `whitespace_state` | `io.github.Esolang-NET/whitespace-mcp` |
 
 All four are listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) and can be launched without installation via `dnx`:
 
@@ -48,7 +50,7 @@ All four are listed in the [official MCP Registry](https://registry.modelcontext
 dnx dotnet-brainfuck-mcp --yes
 ```
 
-Since v4.1.2, each server is also distributed as per‑platform [MCP Bundles](https://github.com/modelcontextprotocol/mcpb) (`.mcpb`) attached to the language's GitHub Release — for example, `dotnet-brainfuck-mcp-v4.1.2-linux-x64.mcpb` — for one‑click installation in bundle‑capable MCP clients, with no .NET SDK required. Bundles are available for `win-x64`, `linux-x64`, `osx-x64`, and `osx-arm64`; pick the asset whose name ends with your platform's RID. The MCP Registry entries list both the NuGet package and the bundles. On platforms or architectures without a bundle, `dnx dotnet-<language>-mcp` runs the same server via NuGet instead. The bundles are unsigned; their integrity is covered by the SHA‑256 hashes registered in the MCP Registry and by GitHub build provenance attestations on the release assets.
+Since v4.1.2, each server is also distributed as per‑platform [MCP Bundles](https://github.com/modelcontextprotocol/mcpb) (`.mcpb`) attached to the language's GitHub Release — for example, `dotnet-brainfuck-mcp-v4.2.0-linux-x64.mcpb` — for one‑click installation in bundle‑capable MCP clients, with no .NET SDK required. Bundles are available for `win-x64`, `linux-x64`, `osx-x64`, and `osx-arm64`; pick the asset whose name ends with your platform's RID. The MCP Registry entries list both the NuGet package and the bundles. On platforms or architectures without a bundle, `dnx dotnet-<language>-mcp` runs the same server via NuGet instead. The bundles are unsigned; their integrity is covered by the SHA‑256 hashes registered in the MCP Registry and by GitHub build provenance attestations on the release assets.
 
 An introduction article (in Japanese) is available on Qiita: https://qiita.com/juner/items/2c99c7579a344cfeef8a
 
@@ -65,7 +67,7 @@ An introduction article (in Japanese) is available on Qiita: https://qiita.com/j
 | Funge‑98 | `dotnet-funge` | `dotnet-funge-mcp` | [Funge releases](https://github.com/Esolang-NET/Funge/releases/latest) |
 | Whitespace | `dotnet-whitespace` | `dotnet-whitespace-mcp` | [Whitespace releases](https://github.com/Esolang-NET/Whitespace/releases/latest) |
 
-Executables are available for `win-x64`, `linux-x64`, `osx-x64`, and `osx-arm64` (for example, `dotnet-brainfuck-mcp-v4.1.2-linux-x64`). Piet downloads are `.zip` archives bundling the executable with its `libSkiaSharp` native library — extract them and keep both files in the same folder. On Linux, the executables require at most glibc 2.38 since v4.1.0 (Funge v4.0.0 required glibc 2.43; this was lowered to 2.34 in v4.0.1, and the Linux builds moved to a newer runner in v4.1.0, raising the floor to 2.38).
+Executables are available for `win-x64`, `linux-x64`, `osx-x64`, and `osx-arm64` (for example, `dotnet-brainfuck-mcp-v4.2.0-linux-x64`). Piet downloads are `.zip` archives bundling the executable with its `libSkiaSharp` native library — extract them and keep both files in the same folder. On Linux, the executables require at most glibc 2.38 since v4.1.0 (Funge v4.0.0 required glibc 2.43; this was lowered to 2.34 in v4.0.1, and the Linux builds moved to a newer runner in v4.1.0, raising the floor to 2.38).
 
 ---
 
@@ -97,9 +99,12 @@ flowchart TB
 
 | Release Line | `Abstractions` | `Brainfuck` / `Piet` / `Funge` / `Whitespace` | Supported .NET TFMs |
 |---|---|---|---|
-| **v4.x** *(current)* | `4.x` | `4.x` | `net10.0`, `net11.0` (+ `netstandard2.0`/`netstandard2.1` on core libraries; CLI tools target `net11.0`) |
+| **v4.2.0** *(current)* | `4.2.0` | `4.2.0` | `net10.0`, `net11.0` (+ `netstandard2.0`/`netstandard2.1` on core libraries; CLI tools target `net11.0`) |
+| **v4.0–v4.1** | `4.0.x`–`4.1.x` | `4.0.x`–`4.1.x` | `net10.0`, `net11.0` (+ `netstandard2.0`/`netstandard2.1` on core libraries; CLI tools target `net11.0`) |
 | **v3.x** *(previous)* | `3.x` | `3.x` | `net10.0`, `net11.0` (+ `netstandard2.0`/`netstandard2.1` on core libraries; CLI tools target `net11.0`) |
 | **v2.x** *(legacy)* | `2.x` | `2.x` | `net8.0`, `net9.0`, `net10.0` (+ `netstandard2.0`/`netstandard2.1` on core libraries) |
+
+v4.2.0 is aligned across all five repositories; the Abstractions 4.2.0 release carries no functional changes since 4.1.2 and exists to keep the family on a single version number.
 
 ---
 
